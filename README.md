@@ -28,6 +28,9 @@ figma-agent
 | `GET /figma/font-files` | List installed fonts + metadata (mirrors macOS Figma Agent's schema) |
 | `GET /figma/font-file?file=<path>` | Stream a font file by path |
 
+Local fonts are accessible to [allowed Figma origins](src/server.rs) over HTTPS
+and to `localhost` and `127.0.0.1` over HTTP or HTTPS on any port.
+
 `OPTIONS` preflight is handled for CORS, including
 `Access-Control-Allow-Private-Network: true`, required by Chrome 94+ when
 figma.com (public origin) reaches `127.0.0.1` (private network).
